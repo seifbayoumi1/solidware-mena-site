@@ -12,28 +12,52 @@
   body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#1E1E22;
     background:#1b2230 url("https://images.unsplash.com/photo-1785682117028-6fcf2c0b515b?w=1800&q=70&auto=format&fit=crop") center/cover no-repeat fixed;
     display:flex;align-items:center;justify-content:center;padding:24px}
-  body::before{content:"";position:fixed;inset:0;background:rgba(16,20,30,.6)}
-  .box{position:relative;background:#fff;max-width:520px;width:100%;padding:44px 40px;text-align:center;border-top:6px solid #952C8D;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  body::before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,rgba(40,12,38,.78),rgba(14,18,28,.72))}
+  .box{position:relative;background:#fff;max-width:500px;width:100%;border-radius:18px;overflow:hidden;text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);animation:rise .7s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .band{height:14px;background:repeating-linear-gradient(135deg,#952C8D 0 5px,#fff 5px 14px);opacity:.9}
+  .inner{padding:40px 40px 34px}
   .logo{display:inline-flex;align-items:center;gap:12px}
-  .mark{width:40px;height:40px;background:#952C8D}
-  .word{font-size:34px;font-weight:700;letter-spacing:-.5px}
+  .mark{width:38px;height:38px;background:#952C8D;border-radius:3px}
+  .word{font-size:32px;font-weight:700;letter-spacing:-.5px}
   .word b{color:#952C8D} .word span{color:#575757}
-  h1{font-size:26px;margin:28px 0 10px}
-  p{color:#5f5f68;font-size:16px;line-height:1.6}
-  .contact{margin-top:26px;padding-top:20px;border-top:1px solid #e6e6ea;font-size:15px;line-height:1.9;color:#5f5f68}
-  a{color:#6E1F68;font-weight:600;text-decoration:none}
-  a:hover{text-decoration:underline}
-  @media (max-width:480px){.box{padding:34px 24px}.word{font-size:28px}h1{font-size:22px}}
+  .pill{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:6px 14px;border-radius:999px;
+    background:#F5EAF4;color:#7A2273;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+  .pill i{width:8px;height:8px;border-radius:50%;background:#952C8D;box-shadow:0 0 0 0 rgba(149,44,141,.5);animation:ping 1.8s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 8px rgba(149,44,141,0)}100%{box-shadow:0 0 0 0 rgba(149,44,141,0)}}
+  h1{font-size:27px;line-height:1.25;margin:16px 0 10px}
+  p{color:#62626b;font-size:15.5px;line-height:1.65}
+  .bar{height:6px;background:#F0E6EF;border-radius:6px;margin:26px auto 0;max-width:300px;overflow:hidden}
+  .bar span{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#952C8D,#C45BBB);animation:load 2.2s ease-in-out infinite}
+  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+  .btn{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:12px 22px;border-radius:10px;
+    background:#952C8D;color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s,transform .2s}
+  .btn:hover{background:#7A2273;transform:translateY(-1px)}
+  .btn svg{width:18px;height:18px}
+  .loc{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid #EEEEF1}
+  .loc span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:#55555e;background:#F6F6F8;padding:6px 12px;border-radius:8px}
+  .loc svg{width:14px;height:14px;color:#952C8D}
+  @media (max-width:480px){.inner{padding:32px 22px 28px}.word{font-size:27px}h1{font-size:22px}}
 </style>
 </head>
 <body>
   <div class="box">
-    <div class="logo"><div class="mark"></div><div class="word"><b>Solid</b><span>Ware</span></div></div>
-    <h1>Our website is being updated</h1>
-    <p>We're working on something new and will be back soon.<br>Thank you for your patience.</p>
-    <div class="contact">
-      <a href="mailto:sales@solidware-mena.com">sales@solidware-mena.com</a><br>
-      Dubai, UAE &nbsp;&middot;&nbsp; Sheikh Zayed, Egypt
+    <div class="band"></div>
+    <div class="inner">
+      <div class="logo"><div class="mark"></div><div class="word"><b>Solid</b><span>Ware</span></div></div>
+      <div><span class="pill"><i></i>Updating</span></div>
+      <h1>Our website is being updated</h1>
+      <p>We're working on something new and will be back soon.<br>Thank you for your patience.</p>
+      <div class="bar"><span></span></div>
+      <a class="btn" href="mailto:sales@solidware-mena.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        sales@solidware-mena.com
+      </a>
+      <div class="loc">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Dubai, UAE</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Sheikh Zayed, Egypt</span>
+      </div>
     </div>
   </div>
 </body>
